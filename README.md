@@ -64,7 +64,9 @@ Or go to your WebUI folder and manually clone this repo into your extensions fol
 
 ## Getting Started
 After installation you can find the extension in your txt2img and img2img tabs. 
-![2025-11-05 15_35_36-011689](https://github.com/user-attachments/assets/ada23a0a-6867-4201-a16c-18d76b3417a1)
+
+<img src="docs/panel.webp" width="560" alt="The Detail Daemon panel with the Rich detail + cleanup preset">
+
 ### Presets:
 Pick a **Preset** above the daemon tabs to start from a tested shape instead of a blank schedule. It fills the daemons it uses (tab I, and tab II for the two-daemon presets), switches the other tabs off without clearing them, and shows a one-line description. Everything stays editable afterwards; the dropdown itself is not saved.
 
