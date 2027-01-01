@@ -417,7 +417,10 @@ class Script(scripts.Script):
             actual_steps = steps - max(steps // params.denoiser.steps - 1, 0)
             idx = min(step, actual_steps - 1)
 
-            if daemon['schedule'] is None:                
+            # Another sampling run can reach this callback with its own step count (a detailer
+            # or face swap extension re-sampling the image before postprocess), so the cached
+            # schedule is only valid while its length matches the current run.
+            if daemon['schedule'] is None or len(daemon['schedule']) != actual_steps:
                 daemon['schedule'] = self.make_schedule(actual_steps, **daemon['schedule_params'])
             
             schedule = daemon['schedule']   
